@@ -66,13 +66,14 @@ sudo python3 main.py --live --iface en0 --filter "port 53"
 | `--filter` | str | — | Berkeley Packet Filter (BPF) expression |
 | `--min-packets` | int | 5 | Minimum packet count per flow for beaconing analysis |
 | `--cv-threshold` | float | 0.5 | CV cutoff for beaconing detection |
-| `--entropy-threshold` | float | 3.5 | Shannon entropy cutoff for DNS anomaly detection |
+| `--entropy-threshold` | float | 3.0 | Shannon entropy cutoff for DNS anomaly detection |
 | `--feeds-dir` | str | ./feeds | Directory to cache threat intelligence feeds |
 
 ## My Dependencies
  
 ```bash
 pip install scapy
+pip install certifi
 ```
  
 All other dependencies are in the Python standard library: `collections`, `statistics`, `math`, `argparse`, `json`, `csv`, `urllib`, `os`.

@@ -2,13 +2,13 @@
 # pcap-analyzer — logger.py
 # GitHub Repo : github.com/HunterBFranklin/pcap-analyzer
 # Created     : Sep. 7, 2026
-# Modified    : Sep. 10, 2026
+# Modified    : Dec. 27, 2026
 # =============================================================================
 
 import logging
 import sys
 
-def get_logger(name: str) -> logging.logger:
+def get_logger(name: str) -> logging.Logger:
 
     """
     Creates and configures a standardized logger instance that writes strictly 

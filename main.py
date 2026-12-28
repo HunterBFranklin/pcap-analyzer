@@ -2,7 +2,7 @@
 # pcap-analyzer — main.py
 # GitHub Repo : github.com/HunterBFranklin/pcap-analyzer
 # Created     : Aug. 7, 2026
-# Modified    : Sep. 8, 2026
+# Modified    : Dec. 27, 2026
 # =============================================================================
 
 import argparse
@@ -68,7 +68,7 @@ def main():
 
         filtered_flows = {
             flow: timestamps for flow, timestamps in flows.items()
-            if not (config_loader.is_ip_whitelisted(flow[0], whitelisted_subnets) or 
+            if not (config_loader.is_ip_whitelisted(flow[0], whitelisted_subnets) and 
                     config_loader.is_ip_whitelisted(flow[1], whitelisted_subnets))
         }
         logger.info(f"Filtered flows from {len(flows)} down to {len(filtered_flows)} after applying IP whitelists.")
