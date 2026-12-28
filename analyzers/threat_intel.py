@@ -2,7 +2,7 @@
 # pcap-analyzer — threat_intel.py
 # GitHub Repo : github.com/HunterBFranklin/pcap-analyzer
 # Created     : Aug. 7, 2026
-# Modified    : Sep. 7, 2026
+# Modified    : Dec. 27, 2026
 # =============================================================================
 
 import urllib.request
@@ -14,6 +14,11 @@ from datetime import datetime, timezone
 
 import ssl
 import certifi
+
+import urllib.error
+from logger import get_logger
+
+logger = get_logger("pcap-analyzer.threat_intel")
 
 def is_feed_stale(filepath: str, max_age_hours: int):
 
@@ -120,10 +125,19 @@ def load_feeds(feeds_dir: str, force_refresh: bool):
     if force_refresh or not os.path.exists(feodo_path) or is_feed_stale(feodo_path, max_age_hours=6):
         download_feed(feodo_url, feodo_path)
     if force_refresh or not os.path.exists(urlhaus_path) or is_feed_stale(urlhaus_path, max_age_hours=6):
-        download_feed(urlhaus_url, urlhaus_path)
+        try:
+            download_feed(urlhaus_url, urlhaus_path)
+        except urllib.error.URLError as e:
+            logger.warning(f"URLhaus download failed ({e}).")
 
     feodo_ip = parse_ip_feed(feodo_path)
-    urlhaus_domain = parse_domain_feed(urlhaus_path)
+    
+    if os.path.exists(urlhaus_path):
+        urlhaus_domain = parse_domain_feed(urlhaus_path)
+    else:
+        logger.warning("No saved URLhaus file. Skipping URLhaus checks.")
+        urlhaus_domain = set()
+    
     tld_blocklist = parse_tld_feed(tld_path)
 
     return (feodo_ip, urlhaus_domain, tld_blocklist)
